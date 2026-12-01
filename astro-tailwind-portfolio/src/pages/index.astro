@@ -14,7 +14,7 @@ const highlights = [
     detail: 'Novel contributions & intl. conferences',
     classes: 'bg-green-100 text-green-800 focus-visible:ring-green-400',
   },
-    {
+  {
     icon: '🎓',
     label: 'Promotions',
     detail: 'Promoted to Lecturer before earning MASc',
@@ -51,82 +51,88 @@ const highlights = [
       tabindex="0"
       class="w-full flex flex-col lg:flex-row items-center lg:items-start justify-center gap-9 lg:gap-[3.3rem]"
     >
-      <!-- Profile Image (-5% across all breakpoints; locked in place) -->
+      <!-- Profile Image -->
       <div class="flex-shrink-0 lg:mt-6">
         <img
           src="images/window_shot.jpg"
           alt="Hemanshu Bhargav"
-          class="w-64 h-64 sm:w-[20.5rem] sm:h-[20.5rem] lg:w-[22.8rem] lg:h-[22.8rem] xl:w-[27.35rem] xl:h-[27.35rem] rounded-full object-cover object-[90%_100%] shadow-lg"
+          class="hover-media w-64 h-64 sm:w-[20.5rem] sm:h-[20.5rem] lg:w-[22.8rem] lg:h-[22.8rem] xl:w-[27.35rem] xl:h-[27.35rem] rounded-full object-cover object-[90%_100%] shadow-lg"
         />
       </div>
 
-      <!-- About (-5% width & typography) -->
+      <!-- About -->
       <article class="w-full max-w-[47.9rem] text-center lg:text-left">
-        <h1 id="intro-heading" class="text-[2.55rem] md:text-[3.4rem] leading-tight font-bold mb-6">
-          Hi, I'm Hemanshu 👋
-        </h1>
-        <div class="text-[1.425rem] font-semibold leading-tight mb-5">
-          <div class="flex flex-wrap justify-center lg:justify-start gap-x-2.5 mt-1">
-            <span>Senior UX Researcher,</span>
-            <span>Lecturer, and</span>
-            <span>AI/ML Scientist</span>
+        <!-- Hoverable Intro Text Surface -->
+        <div class="hover-surface -mx-5 -mt-5 px-5 pt-5 pb-4 mb-2">
+          <h1 id="intro-heading" class="text-[2.55rem] md:text-[3.4rem] leading-tight font-bold mb-6">
+            Hi, I'm Hemanshu 👋
+          </h1>
+          <div class="text-[1.425rem] font-semibold leading-tight mb-5">
+            <div class="flex flex-wrap justify-center lg:justify-start gap-x-2.5 mt-1">
+              <span>Senior UX Researcher,</span>
+              <span>Lecturer, and</span>
+              <span>AI/ML Scientist</span>
+            </div>
           </div>
+          <p class="text-[1.14rem] sm:text-[1.28rem] leading-relaxed text-gray-700 mb-6">
+            I holisitcally merge the quantiative and qualitative 
+            for a complete view of product strategy. I have a rigorous background in Machine Learning, designing accessible 
+            product interfaces and managing conflicting priorities.
+            My expertise was recognized with an exceptional promotion to Professor/Lecturer at Toronto 
+            Metropolitan University.
+          </p>
+          <p class="text-[1.14rem] sm:text-[1.28rem] leading-relaxed text-gray-700">
+            <a
+              href="https://github.com/Hemanshu-Bhargav/hemanshu-bhargav.github.io"
+              class="underline text-gray-700 hover:text-gray-900"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View my website's code on GitHub.
+            </a>
+          </p>
         </div>
-        <p class="text-[1.14rem] sm:text-[1.28rem] leading-relaxed text-gray-700 mb-6">
-          I holisitcally merge the quantiative and qualitative 
-          for a complete view of product strategy. I have a rigorous background in Machine Learning, designing accessible 
-          product interfaces and managing conflicting priorities.
-          My expertise was recognized with an exceptional promotion to Professor/Lecturer at Toronto 
-          Metropolitan University.
-        </p>
-        <p class="text-[1.14rem] sm:text-[1.28rem] leading-relaxed text-gray-700 mb-6">
-          <a
-            href="https://github.com/Hemanshu-Bhargav/hemanshu-bhargav.github.io"
-            class="underline text-gray-700 hover:text-gray-900"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            View my website's code on GitHub.
-          </a>
-        </p>
 
-        <h3 class="text-[1.425rem] md:text-[1.7rem] font-semibold mt-9 mb-4">A few highlights:</h3>
-        <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" role="list">
-          {highlights.map(({ icon, label, detail, classes }) => (
-            <li class="relative min-w-0 h-10 hover:z-20 focus-within:z-20 has-[[aria-expanded='true']]:z-20">
-              <button
-                type="button"
-                aria-expanded="false"
-                data-expandable-chip
-                class={`expandable-chip absolute inset-x-0 top-0 w-full px-3.5 py-2 rounded-2xl text-[1rem] font-medium text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-shadow ${classes}`}
-              >
-                <span class="flex items-center justify-center gap-2">
-                  <span aria-hidden="true" class="shrink-0">{icon}</span>
-                  <span class="font-semibold truncate">{label}</span>
-                </span>
-                <span class="chip-detail-wrap">
-                  <span class="chip-detail-inner">
-                    <span class="block pt-1.5 text-[0.85rem] font-normal leading-snug opacity-90">
-                      {detail}
+        <!-- Hoverable Highlights Surface -->
+        <div class="hover-surface relative -mx-5 px-5 pt-4 pb-5 mt-2 hover:z-10 focus-within:z-10">
+          <h3 class="text-[1.425rem] md:text-[1.7rem] font-semibold mb-4">A few highlights:</h3>
+          <ul class="grid grid-cols-1 sm:grid-cols-3 gap-3.5" role="list">
+            {highlights.map(({ icon, label, detail, classes }) => (
+              <li class="relative min-w-0 h-10 hover:z-20 focus-within:z-20 has-[[aria-expanded='true']]:z-20">
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  data-expandable-chip
+                  class={`expandable-chip absolute inset-x-0 top-0 w-full px-3.5 py-2 rounded-2xl text-[1rem] font-medium text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 transition-shadow ${classes}`}
+                >
+                  <span class="flex items-center justify-center gap-2">
+                    <span aria-hidden="true" class="shrink-0">{icon}</span>
+                    <span class="font-semibold truncate">{label}</span>
+                  </span>
+                  <span class="chip-detail-wrap">
+                    <span class="chip-detail-inner">
+                      <span class="block pt-1.5 text-[0.85rem] font-normal leading-snug opacity-90">
+                        {detail}
+                      </span>
                     </span>
                   </span>
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        <!-- Social Media Icons (-5% size & spacing) -->
-        <div role="region" aria-label="Social Media Links" class="mt-6 flex justify-center lg:justify-start gap-6 items-center">
+        <!-- Social Media Icons -->
+        <div role="region" aria-label="Social Media Links" class="mt-5 flex justify-center lg:justify-start lg:-ml-2 gap-3 items-center">
           <!-- LinkedIn (#0A66C2) -->
           <a
             href="https://www.linkedin.com/in/hemanshu-bhargav-6585ab1b1/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            class="text-[#0A66C2] hover:opacity-80 transition w-[1.7rem] h-[1.7rem]"
+            class="hover-social text-[#0A66C2] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <svg fill="currentColor" viewBox="0 0 24 24" class="w-full h-full" aria-hidden="true">
+            <svg fill="currentColor" viewBox="0 0 24 24" class="w-[1.7rem] h-[1.7rem]" aria-hidden="true">
               <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.91 1.65-1.86 3.4-1.86 3.64 0 4.32 2.4 4.32 5.52v6.23zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM6.96 20.45H3.72V9h3.24v11.45zM22.23 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.22.79 24 1.77 24h20.46c.98 0 1.77-.78 1.77-1.72V1.72C24 .77 23.21 0 22.23 0z"/>
             </svg>
           </a>
@@ -137,9 +143,9 @@ const highlights = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
-            class="hover:opacity-80 transition w-[1.7rem] h-[1.7rem]"
+            class="hover-social focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <svg viewBox="0 0 24 24" class="w-full h-full" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="w-[1.7rem] h-[1.7rem]" aria-hidden="true">
               <defs>
                 <radialGradient id="ig-brand-gradient" cx="30%" cy="107%" r="150%">
                   <stop offset="0%" stop-color="#FDF497" />
@@ -160,9 +166,9 @@ const highlights = [
           <a
             href="mailto:inbox.hemanshu@gmail.com"
             aria-label="Email"
-            class="text-[#EA4335] hover:opacity-80 transition w-[1.7rem] h-[1.7rem]"
+            class="hover-social text-[#EA4335] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <svg fill="currentColor" viewBox="0 0 24 24" class="w-full h-full" aria-hidden="true">
+            <svg fill="currentColor" viewBox="0 0 24 24" class="w-[1.7rem] h-[1.7rem]" aria-hidden="true">
               <path d="M12 13.5 0 6V5.25C0 4.007 1.007 3 2.25 3h19.5C22.993 3 24 4.007 24 5.25V6l-12 7.5zM0 7.5v11.25C0 19.993 1.007 21 2.25 21h19.5c1.243 0 2.25-1.007 2.25-2.25V7.5l-12 7.5L0 7.5z"/>
             </svg>
           </a>
@@ -173,9 +179,9 @@ const highlights = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            class="text-[#181717] hover:opacity-80 transition w-[1.7rem] h-[1.7rem]"
+            class="hover-social text-[#181717] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <svg fill="currentColor" viewBox="0 0 16 16" class="w-full h-full" aria-hidden="true">
+            <svg fill="currentColor" viewBox="0 0 16 16" class="w-[1.7rem] h-[1.7rem]" aria-hidden="true">
               <path d="M8 .198a8 8 0 0 0-2.53 15.591c.4.074.546-.174.546-.386
                       0-.19-.007-.693-.011-1.36-2.226.483-2.695-1.073-2.695-1.073
                       -.364-.924-.89-1.17-.89-1.17-.727-.497.055-.487.055-.487
@@ -196,9 +202,9 @@ const highlights = [
             target="_blank"
             rel="noopener noreferrer"
             aria-label="ORCID"
-            class="text-[#A6CE39] hover:opacity-80 transition w-[1.7rem] h-[1.7rem]"
+            class="hover-social text-[#A6CE39] focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
           >
-            <svg fill="currentColor" viewBox="0 0 256 256" class="w-full h-full" aria-hidden="true">
+            <svg fill="currentColor" viewBox="0 0 256 256" class="w-[1.7rem] h-[1.7rem]" aria-hidden="true">
               <circle cx="128" cy="128" r="128"/>
               <rect x="122" y="86" width="12" height="80" fill="#fff"/>
               <circle cx="128" cy="66" r="10" fill="#fff"/>
@@ -213,6 +219,41 @@ const highlights = [
 
 <style>
   /* Scoped strictly to index.astro so it never interferes with other pages */
+  .hover-surface {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    box-shadow: none;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .hover-media {
+    border: 2px solid transparent;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .hover-social {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    background-color: transparent;
+    transition:
+      transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease,
+      border-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
   .chip-detail-wrap {
     display: grid;
     grid-template-rows: 0fr;
@@ -224,8 +265,27 @@ const highlights = [
     overflow: hidden;
   }
 
-  /* Expand on hover (pointer devices), keyboard focus, or toggled click state */
   @media (hover: hover) {
+    .hover-surface:hover {
+      transform: translateY(-4px);
+      background-color: #ffffff;
+      border-color: #bae6fd; /* sky-200 */
+      box-shadow: 0 12px 24px -8px rgb(2 132 199 / 0.14), 0 4px 8px -4px rgb(0 0 0 / 0.06);
+    }
+
+    .hover-media:hover {
+      transform: translateY(-4px);
+      border-color: #bae6fd; /* sky-200 */
+      box-shadow: 0 16px 32px -8px rgb(2 132 199 / 0.18), 0 8px 16px -6px rgb(0 0 0 / 0.08);
+    }
+
+    .hover-social:hover {
+      transform: translateY(-3px);
+      background-color: #f0f9ff; /* sky-50 */
+      border-color: #bae6fd; /* sky-200 */
+      box-shadow: 0 6px 14px -4px rgb(2 132 199 / 0.14);
+    }
+
     .expandable-chip:hover {
       box-shadow: 0 10px 20px -6px rgb(0 0 0 / 0.14);
     }
@@ -234,6 +294,12 @@ const highlights = [
       grid-template-rows: 1fr;
       opacity: 1;
     }
+  }
+
+  .hover-surface:focus-within {
+    background-color: #ffffff;
+    border-color: #38bdf8; /* sky-400 */
+    box-shadow: 0 12px 24px -8px rgb(2 132 199 / 0.16);
   }
 
   .expandable-chip:focus-visible,
@@ -248,8 +314,17 @@ const highlights = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .hover-surface,
+    .hover-media,
+    .hover-social,
     .chip-detail-wrap {
       transition: none;
+    }
+
+    .hover-surface:hover,
+    .hover-media:hover,
+    .hover-social:hover {
+      transform: none;
     }
   }
 </style>

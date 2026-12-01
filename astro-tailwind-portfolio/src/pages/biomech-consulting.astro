@@ -6,10 +6,9 @@ import type { SectionItem } from '../components/SectionSidebar.astro';
 const sections: SectionItem[] = [
   { id: 'problem', label: 'Problem' },
   { id: 'methods', label: 'Methods' },
-  { id: 'process', label: 'Process' },
-  { id: 'improvements', label: 'Demo' },
+  { id: 'improvements', label: 'Modelling' },
   { id: 'analysis', label: 'Analysis' },
-  { id: 'results', label: 'Results' },
+  { id: 'results', label: 'Outcomes' },
 ];
 ---
 
@@ -52,28 +51,6 @@ const sections: SectionItem[] = [
         Prior to beginning interventions to reduce MSP, immediately identified operational inefficiencies unbeknowst to
         experienced staff.
       </p>
-    </article>
-    <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
-      <figure class="flex-1 flex flex-col min-h-0">
-        <img
-          src="/images/hta_pre.png"
-          alt="Research Methods"
-          class="rounded-xl border w-full h-auto md:flex-1 md:min-h-0 md:h-full object-contain"
-        />
-      </figure>
-    </div>
-  </section>
-
-  <!-- Process -->
-  <section
-    id="process"
-    class="scroll-mt-40 md:flex md:items-stretch gap-x-10"
-    role="region"
-    aria-labelledby="process-heading"
-    tabindex="0"
-  >
-    <article class="md:w-[35%] space-y-6">
-      <h2 id="process-heading" class="text-2xl font-semibold">Process</h2>
       <p>
         Despite lacking experience in the business, my proposed processed immediately improved productivity with a nearly
         60% reduction in non-direct work
@@ -83,14 +60,14 @@ const sections: SectionItem[] = [
       <figure class="flex-1 flex flex-col min-h-0">
         <img
           src="/images/hta_post.png"
-          alt="HTA_Post"
+          alt="Research Methods"
           class="rounded-xl border w-full h-auto md:flex-1 md:min-h-0 md:h-full object-contain"
         />
       </figure>
     </div>
   </section>
 
-  <!-- Demo / Improvements -->
+  <!-- Modelling/Improvements -->
   <section
     id="improvements"
     class="scroll-mt-40 md:flex md:items-stretch gap-x-10"
@@ -99,7 +76,7 @@ const sections: SectionItem[] = [
     tabindex="0"
   >
     <article class="md:w-[35%] space-y-6">
-      <h2 id="improvements-heading" class="text-2xl font-semibold">Demo</h2>
+      <h2 id="improvements-heading" class="text-2xl font-semibold">Modelling</h2>
       <p>Performed biomechnicalling modelling to identify shear compression forces and reduce workplace injuries.</p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -113,7 +90,7 @@ const sections: SectionItem[] = [
     </div>
   </section>
 
-  <!-- Analysis -->
+  <!-- Results -->
   <section
     id="analysis"
     class="scroll-mt-40 md:flex md:items-stretch gap-x-10"
@@ -122,7 +99,7 @@ const sections: SectionItem[] = [
     tabindex="0"
   >
     <article class="md:w-[35%] space-y-6">
-      <h2 id="analysis-heading" class="text-2xl font-semibold">Analysis</h2>
+      <h2 id="analysis-heading" class="text-2xl font-semibold">Results</h2>
       <p>Leveraged biomechanical knowledge to propose interventions that reduced loading forces by 97.5%</p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -136,7 +113,7 @@ const sections: SectionItem[] = [
     </div>
   </section>
 
-  <!-- Results -->
+  <!-- Outcomes -->
   <section
     id="results"
     class="scroll-mt-40 md:flex md:items-stretch gap-x-10"
@@ -145,7 +122,7 @@ const sections: SectionItem[] = [
     tabindex="0"
   >
     <article class="md:w-[35%] space-y-6">
-      <h2 id="results-heading" class="text-2xl font-semibold">Results</h2>
+      <h2 id="results-heading" class="text-2xl font-semibold">Outcomes</h2>
       <p>Resulting interventions reduced work by up to 60%.</p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
