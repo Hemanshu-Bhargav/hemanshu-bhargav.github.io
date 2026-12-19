@@ -52,10 +52,18 @@ section[id] {
   }
 }
 
+section[id]:focus:not(:focus-visible) {
+  outline: none;
+}
+
 @media (hover: hover) {
   section[id]:hover {
     animation: sectionLift 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
+}
+
+section[id][data-scroll-hover='true'] {
+  animation: sectionLift 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -63,7 +71,8 @@ section[id] {
     transition: none;
   }
 
-  section[id]:hover {
+  section[id]:hover,
+  section[id][data-scroll-hover='true'] {
     animation: none;
     transform: none;
   }

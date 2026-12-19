@@ -15,12 +15,116 @@ const { title = "Hemanshu Bhargav's Portfolio" } = Astro.props;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet" />
-
   </head>
   <body class="relative z-0 bg-white text-black font-sans">
     <Navbar tabindex="0" />
     <main class="px-8 py-6" role="main">
       <slot />
     </main>
+
+    <script>
+      declare global {
+        interface HTMLElement {
+          scrollAndFocus: (options?: ScrollIntoViewOptions) => void;
+        }
+      }
+
+      if (!HTMLElement.prototype.scrollAndFocus) {
+        Object.defineProperty(HTMLElement.prototype, 'scrollAndFocus', {
+          value(this: HTMLElement, options?: ScrollIntoViewOptions) {
+            if (!this.hasAttribute('tabindex')) {
+              this.setAttribute('tabindex', '-1');
+            }
+            const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            this.scrollIntoView({
+              behavior: prefersReduced ? 'auto' : 'smooth',
+              block: 'center',
+              ...options,
+            });
+            this.focus({ preventScroll: true });
+          },
+          configurable: true,
+          writable: true,
+        });
+      }
+
+      function initScrollHover() {
+        const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'));
+        if (!sections.length) return;
+
+        let activeSection: HTMLElement | null = null;
+        let scrollTimer: number | undefined;
+
+        const clearActive = () => {
+          if (activeSection) {
+            activeSection.removeAttribute('data-scroll-hover');
+            activeSection = null;
+          }
+        };
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (window.scrollY < 40) {
+              clearActive();
+              return;
+            }
+
+            window.clearTimeout(scrollTimer);
+            scrollTimer = window.setTimeout(() => {
+              const viewportCenter = window.innerHeight / 2;
+
+              let closest: HTMLElement | null = null;
+              let minDistance = Infinity;
+
+              for (const section of sections) {
+                const rect = section.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight) continue;
+                const sectionCenter = rect.top + rect.height / 2;
+                const distance = Math.abs(sectionCenter - viewportCenter);
+                if (distance < minDistance) {
+                  minDistance = distance;
+                  closest = section;
+                }
+              }
+
+              if (closest !== activeSection) {
+                clearActive();
+                if (closest) {
+                  closest.setAttribute('data-scroll-hover', 'true');
+                  activeSection = closest;
+                }
+              }
+            }, 100);
+          },
+          { passive: true }
+        );
+
+        // Let real mouse hover take over cleanly when the pointer moves
+        window.addEventListener('pointermove', clearActive, { passive: true });
+
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((link) => {
+          if (link.dataset.scrollFocusBound === 'true') return;
+          link.dataset.scrollFocusBound = 'true';
+
+          link.addEventListener('click', (e) => {
+            const id = link.getAttribute('href')?.slice(1);
+            if (!id) return;
+            const target = document.getElementById(id);
+            if (!target) return;
+
+            e.preventDefault();
+            history.pushState(null, '', `#${id}`);
+            clearActive();
+            target.setAttribute('data-scroll-hover', 'true');
+            activeSection = target;
+            target.scrollAndFocus();
+          });
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', initScrollHover);
+      document.addEventListener('astro:page-load', initScrollHover);
+    </script>
   </body>
 </html>
