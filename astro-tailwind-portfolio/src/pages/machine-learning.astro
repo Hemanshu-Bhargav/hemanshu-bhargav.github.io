@@ -25,9 +25,10 @@ const sections: SectionItem[] = [
   >
     <article class="md:w-[35%] space-y-6">
       <h2 id="preamble-heading" class="text-2xl font-semibold">Preamble</h2>
-      <p>In my "ASR for Dysarthria" project I outlined an interface solution to the problems that quadriplegics face.</p>
-      <p>Please navigate to that project from the drop-down as it was the preliminary work for this one.</p>
-      <p>This solution was limited to current state-of-art which is ineffective.</p>
+      <p>Many databases and Speech Recogntiion solutions exist for those who do not have speech disorders, but they all face severe limitations for quadriplegics, 
+        so I began the process of training my own Neural Network Architecture to help quadriplegics with dysarhtria use voice recogition without facing 
+        exorbiant costs and hassle.
+      </p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
       <figure class="flex-1 flex flex-col min-h-0">
@@ -50,9 +51,10 @@ const sections: SectionItem[] = [
   >
     <article class="md:w-[35%] space-y-6">
       <h2 id="problem-heading" class="text-2xl font-semibold">Problem</h2>
+      <p>I scoured the globe and compiled every record of dysarthric speech I could get my hands on.</p>
       <p>
-        Dysarthric speech has more diffuse regions than non-disordered speech, so generic voice assistants like Alexa and
-        Siri do not recognize voice commands
+        Normally, voice assistants use transformers trained on massive datasets, but the amount of training data for dysarthric
+        speech remained insufficient.
       </p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -77,8 +79,9 @@ const sections: SectionItem[] = [
     <article class="md:w-[35%] space-y-6">
       <h2 id="methods-heading" class="text-2xl font-semibold">Methods</h2>
       <p>
-        Voice assistants use transformers trained on massive datasets, but the amount of training data for dysarthric
-        speech is insufficient
+        The prevalent problem with dysarthric speech is that voiced words are often slurred together due to muscular atrophy.
+        This means there are fewer diffuse regions than non-disordered speech, so generic voice assistants like Alexa and
+        Siri do not recognize voice commands.  
       </p>
     </article>
     <!-- Need to replace this with a table for accessibility -->
@@ -104,8 +107,8 @@ const sections: SectionItem[] = [
     <article class="md:w-[35%] space-y-6">
       <h2 id="findings-heading" class="text-2xl font-semibold">Process</h2>
       <p>
-        Proposed a two-stage training process (fine-tuning a speech-based Large Language Model like ChatGPT) and
-        wake-word detection process
+        So, I proposed a two-stage training process (fine-tuning a speech-based Large Language Model like ChatGPT) and
+        wake-word detection process to limit the data demands aforementioned.
       </p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -129,11 +132,10 @@ const sections: SectionItem[] = [
   >
     <article class="md:w-[35%] space-y-6">
       <h2 id="recommendations-heading" class="text-2xl font-semibold">Recommendations</h2>
-      <p>Collected the largest dataset of dysarthric speech and used SpeechBrain to train on the latest transformers.</p>
-      <p>Training revealed that the tranformer could not converge on keyword spotting.</p>
+      <p>My research revealed that the tranformer could not converge on keyword spotting.</p>
       <p>
-        Alternatively, tried merging samples to create longer tokens, but this reduced the number of observations
-        preventing learning.
+        An alternative was to merge samples to create longer tokens, but this reduced the number of observations and 
+        fails the logical ordering required of natural language which self-attention depends upon.
       </p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -158,8 +160,8 @@ const sections: SectionItem[] = [
     <article class="md:w-[35%] space-y-6">
       <h2 id="publication-1-heading" class="text-2xl font-semibold">Publication 1</h2>
       <p>
-        Literature Review conducted summarizing research and surverying state-of-the-art for Automatic Speech
-        Recognition.
+        I am currently investigating this project outside research funding and am proposing a new architecture. 
+        The results of my previous work are summarized here. Once my new architecture is complete, this page will be updated. Stay tuned!
       </p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
@@ -184,9 +186,10 @@ const sections: SectionItem[] = [
     <article class="md:w-[35%] space-y-6">
       <h2 id="publication-2-heading" class="text-2xl font-semibold">Publication 2</h2>
       <p>
-        Academic publication disseminating my research-- presented at the Young Researchers Consoritum (ICCHP-AATE)
-        2022.
+        This research was also published interntionally when I was recognized as a Young Researcher advancing Assistive Technology. 
       </p>
+      <p>Presentation made at the Young Researchers Consoritum (ICCHP-AATE)
+        2022 in Lecco, Italy.</p>
     </article>
     <div class="md:w-[65%] md:flex md:flex-col mt-6 md:mt-0">
       <figure class="flex-1 flex flex-col min-h-0">
